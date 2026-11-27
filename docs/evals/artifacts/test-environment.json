@@ -1,0 +1,96 @@
+{
+  "baseline_commit": "596ace1ee9a339fb2d11f2c1232c8a9d62dbdb78",
+  "python": "3.13.12",
+  "torch": "2.11.0",
+  "transformers": "5.12.1",
+  "pytest": "9.2.0",
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "HF_HUB_OFFLINE": "1",
+    "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONHASHSEED": "0"
+  },
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "--tb=line",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "tokenizer_repo": "Qwen/Qwen3-0.6B",
+  "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "tokenizer_sha256": {
+    "config.json": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+  },
+  "suites": {
+    "baseline-tests": {
+      "exit_code": 0,
+      "files_sha256": {
+        "pixelmini/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pixelmini/attention.py": "04b8f93a523a530b9d06d94019f175026158cf000cbc3470b3f1e376824a39da",
+        "pixelmini/config.py": "6ca9388c630de4081966b9716d2962f9466095b50524c4da8df763c42a323a86",
+        "pixelmini/flow.py": "35b4c57e0b76878282a0186210f123258f6f0ec003934fb4bba0732d4cccc5bc",
+        "pixelmini/generate.py": "7637b086c4b8c160346afe61ec7f09517ce27616e716e9c1566ee376d0eef990",
+        "pixelmini/model.py": "a172630ec11deb0aaa55d5aa88b90bd9c868091ddc7f4b50e6a42e53b9ce0935",
+        "pixelmini/patchify.py": "918217ea76601afc3a51cf288b9090ac77bb7616f0dc8bcdbdabe35002ba1265",
+        "pixelmini/rope3d.py": "21235ace12c2bcba97eeae3c614b0c1d0289f18c6c158fff9b7dcd11eef61a8e",
+        "pixelmini/sequence.py": "bc72d5b9a4491ff52eda0d430cbd2ea5c2bb5390d1acff0f651a164fedcb9778",
+        "pixelmini/train.py": "71f87a1106bb4c36888fd92d2101ff52687c3ea1768a70d7c9c9b269ac5ca2bc",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_core.py": "0c91f245dc5d3f640961608c3113a06eefa905522d1bec76b6dd467687c3aee2",
+        "tests/test_flow_batch_weights.py": "324ce984c6f83e021b159dd956643bc5ac7d48ee603bbe08d1b8e07133f6923b"
+      }
+    },
+    "refactor-historical-tests": {
+      "exit_code": 0,
+      "files_sha256": {
+        "pixelmini/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pixelmini/attention.py": "04b8f93a523a530b9d06d94019f175026158cf000cbc3470b3f1e376824a39da",
+        "pixelmini/config.py": "ecdec23c47835b82080b6f61ec02684d04c53f0dbc291d96e5bedab435aa36ba",
+        "pixelmini/flow.py": "1c60f2ef193d749c57a4001fbd571a3818c3f32495390621e3811f4c40170625",
+        "pixelmini/generate.py": "b39509337d6023bad4fb971ae1180fa928a2fd92e7e8920f3ceb9bf51ab438c5",
+        "pixelmini/model.py": "de4a75311e10260fd3f1440807c2da091c0ef34894c558e469c6777cfb1399b1",
+        "pixelmini/patchify.py": "1aa231105af002a15d38899ae24de944c41d2e370fdef60ddb5bb3b1e33b13c8",
+        "pixelmini/rope3d.py": "e2453f2c030d248a42f10b35da3dca822fd2254e699dbcb763cbfbb76901a453",
+        "pixelmini/sequence.py": "2b7309e7250dd8d51c0f820e71d16c66b6504b4830044bcd46872f5169e2c171",
+        "pixelmini/train.py": "2225ead9769387cdf72acede27d1844da4e1ca4c4de336cbda9cea0212feaaa3",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_core.py": "0c91f245dc5d3f640961608c3113a06eefa905522d1bec76b6dd467687c3aee2",
+        "tests/test_flow_batch_weights.py": "324ce984c6f83e021b159dd956643bc5ac7d48ee603bbe08d1b8e07133f6923b",
+        "pixelmini/toy.py": "9ed201970f6c6ce482832a582d3a06f233dd8beaf4242d6f1e8eaee2a7f4b8e8"
+      }
+    },
+    "refactor-tests": {
+      "exit_code": 0,
+      "files_sha256": {
+        "pixelmini/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pixelmini/attention.py": "04b8f93a523a530b9d06d94019f175026158cf000cbc3470b3f1e376824a39da",
+        "pixelmini/config.py": "ecdec23c47835b82080b6f61ec02684d04c53f0dbc291d96e5bedab435aa36ba",
+        "pixelmini/flow.py": "1c60f2ef193d749c57a4001fbd571a3818c3f32495390621e3811f4c40170625",
+        "pixelmini/generate.py": "b39509337d6023bad4fb971ae1180fa928a2fd92e7e8920f3ceb9bf51ab438c5",
+        "pixelmini/model.py": "de4a75311e10260fd3f1440807c2da091c0ef34894c558e469c6777cfb1399b1",
+        "pixelmini/patchify.py": "1aa231105af002a15d38899ae24de944c41d2e370fdef60ddb5bb3b1e33b13c8",
+        "pixelmini/rope3d.py": "e2453f2c030d248a42f10b35da3dca822fd2254e699dbcb763cbfbb76901a453",
+        "pixelmini/sequence.py": "2b7309e7250dd8d51c0f820e71d16c66b6504b4830044bcd46872f5169e2c171",
+        "pixelmini/train.py": "2225ead9769387cdf72acede27d1844da4e1ca4c4de336cbda9cea0212feaaa3",
+        "pixelmini/toy.py": "9ed201970f6c6ce482832a582d3a06f233dd8beaf4242d6f1e8eaee2a7f4b8e8",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_checkpoint_layout.py": "e2d66bc5de67716d4568dea04f00558d3b73c6d454e0b2c92a732c779320d05b",
+        "tests/test_contracts.py": "18e44db1bfb7100f997f4a3b2a67eec2dcad11bb98c595b5aa0c52dcb5ac2952",
+        "tests/test_core.py": "ab5e29d96e97122887d306f4212a194ef333c017e1dd30b9646e9dc7e74214e8",
+        "tests/test_flow_batch_weights.py": "324ce984c6f83e021b159dd956643bc5ac7d48ee603bbe08d1b8e07133f6923b"
+      }
+    }
+  }
+}

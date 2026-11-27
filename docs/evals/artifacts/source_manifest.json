@@ -1,0 +1,30 @@
+{
+  "baseline_commit": "596ace1ee9a339fb2d11f2c1232c8a9d62dbdb78",
+  "baseline_sha256": {
+    "pixelmini/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pixelmini/attention.py": "04b8f93a523a530b9d06d94019f175026158cf000cbc3470b3f1e376824a39da",
+    "pixelmini/config.py": "6ca9388c630de4081966b9716d2962f9466095b50524c4da8df763c42a323a86",
+    "pixelmini/flow.py": "35b4c57e0b76878282a0186210f123258f6f0ec003934fb4bba0732d4cccc5bc",
+    "pixelmini/generate.py": "7637b086c4b8c160346afe61ec7f09517ce27616e716e9c1566ee376d0eef990",
+    "pixelmini/model.py": "a172630ec11deb0aaa55d5aa88b90bd9c868091ddc7f4b50e6a42e53b9ce0935",
+    "pixelmini/patchify.py": "918217ea76601afc3a51cf288b9090ac77bb7616f0dc8bcdbdabe35002ba1265",
+    "pixelmini/rope3d.py": "21235ace12c2bcba97eeae3c614b0c1d0289f18c6c158fff9b7dcd11eef61a8e",
+    "pixelmini/sequence.py": "bc72d5b9a4491ff52eda0d430cbd2ea5c2bb5390d1acff0f651a164fedcb9778",
+    "pixelmini/train.py": "71f87a1106bb4c36888fd92d2101ff52687c3ea1768a70d7c9c9b269ac5ca2bc"
+  },
+  "refactor_sha256": {
+    "pixelmini/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pixelmini/attention.py": "04b8f93a523a530b9d06d94019f175026158cf000cbc3470b3f1e376824a39da",
+    "pixelmini/config.py": "ecdec23c47835b82080b6f61ec02684d04c53f0dbc291d96e5bedab435aa36ba",
+    "pixelmini/flow.py": "1c60f2ef193d749c57a4001fbd571a3818c3f32495390621e3811f4c40170625",
+    "pixelmini/generate.py": "b39509337d6023bad4fb971ae1180fa928a2fd92e7e8920f3ceb9bf51ab438c5",
+    "pixelmini/model.py": "de4a75311e10260fd3f1440807c2da091c0ef34894c558e469c6777cfb1399b1",
+    "pixelmini/patchify.py": "1aa231105af002a15d38899ae24de944c41d2e370fdef60ddb5bb3b1e33b13c8",
+    "pixelmini/rope3d.py": "e2453f2c030d248a42f10b35da3dca822fd2254e699dbcb763cbfbb76901a453",
+    "pixelmini/sequence.py": "2b7309e7250dd8d51c0f820e71d16c66b6504b4830044bcd46872f5169e2c171",
+    "pixelmini/train.py": "2225ead9769387cdf72acede27d1844da4e1ca4c4de336cbda9cea0212feaaa3"
+  },
+  "probe_sha256": "a595bea9ed19be87d13d8c7eeff00a37264aa26d29d7739fc30ec020e53369c7",
+  "runner_sha256": "f21f32fa79dd6b0137481c776b0219e03f9ddf5eced4ad802ebd358776bc6d58",
+  "reverse_patch_sha256": "d5fbeee52a679d79d251e267fd9bef0f3093a0677c71ceda7f367f2688e137fc"
+}

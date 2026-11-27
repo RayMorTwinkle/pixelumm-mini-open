@@ -1,0 +1,172 @@
+{
+  "schedule": [
+    "baseline",
+    "refactor",
+    "refactor",
+    "baseline"
+  ],
+  "baseline": {
+    "environment": {
+      "python": "3.13.12",
+      "torch": "2.11.0",
+      "device": "cpu",
+      "cpu": "Apple M1 Max",
+      "os": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+      "threads": 1,
+      "interop_threads": 1,
+      "dtype": "float32 (bf16 only in cancellation probe)",
+      "seed": 1126
+    },
+    "geometry": {
+      "image_shape": [
+        2,
+        3,
+        16,
+        24
+      ],
+      "patch_shape": [
+        2,
+        24,
+        48
+      ],
+      "patch_roundtrip_max_abs": 0.0,
+      "normalized_roundtrip_max_abs": 1.4901161193847656e-08,
+      "one_patch_claims_2x3": "accepted",
+      "rope_output_max_abs": 3.0060061086931236,
+      "rope_gradient_max_abs": 2.0782880783081055,
+      "rope_norm_max_abs": 0.37303614616394043
+    },
+    "flow": {
+      "bf16_loss": 0.0,
+      "fp64_reference_loss": 0.000244140625,
+      "bf16_grad": -0.0,
+      "fp64_reference_grad": -0.5,
+      "shared_weight_parameter_gradient_b1_b4": [
+        4.0,
+        4.0
+      ]
+    },
+    "routing": {
+      "packed_hidden_shape": [
+        1,
+        46,
+        64
+      ],
+      "cross_sample_visible_pairs": 0,
+      "visibility_oracle_disagreements": 0,
+      "nested_extra_visible_pairs": 556,
+      "legacy_hidden_sha256": "c1abe0e97c0df310131949db3ae541e893f1a856bf05974686cdb47747ed3b6e",
+      "old_checkpoint_hidden_max_abs": 0.0,
+      "isolated_vs_packed_prefix_max_abs": 0.0,
+      "first_block_q_grad_norm": {
+        "u": 10.248108863830566,
+        "g": 0.13287383317947388
+      },
+      "sdpa_q_oracle_max_abs": 4.481025005502529,
+      "cfg_steps": 4,
+      "cfg_scale": 2.5,
+      "cfg_backbone_calls": 12,
+      "cfg_output_shape": [
+        6,
+        48
+      ],
+      "cfg_output_all_finite": true
+    },
+    "forward_tokens_per_second": {
+      "windows": 10,
+      "median": 95884.23504653177,
+      "min": 93237.52866471272,
+      "max": 100986.01482550438,
+      "median_abs_deviation": 1783.4397447940355
+    },
+    "cfg_milliseconds_per_image": {
+      "windows": 10,
+      "median": 10.090152833333335,
+      "min": 9.471597,
+      "max": 10.335527666666666,
+      "median_abs_deviation": 0.16861116666666653
+    }
+  },
+  "refactor": {
+    "environment": {
+      "python": "3.13.12",
+      "torch": "2.11.0",
+      "device": "cpu",
+      "cpu": "Apple M1 Max",
+      "os": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+      "threads": 1,
+      "interop_threads": 1,
+      "dtype": "float32 (bf16 only in cancellation probe)",
+      "seed": 1126
+    },
+    "geometry": {
+      "image_shape": [
+        2,
+        3,
+        16,
+        24
+      ],
+      "patch_shape": [
+        2,
+        24,
+        48
+      ],
+      "patch_roundtrip_max_abs": 0.0,
+      "normalized_roundtrip_max_abs": 1.4901161193847656e-08,
+      "one_patch_claims_2x3": "ValueError",
+      "rope_output_max_abs": 1.5385019991320803e-07,
+      "rope_gradient_max_abs": 1.1920928955078125e-07,
+      "rope_norm_max_abs": 2.384185791015625e-07
+    },
+    "flow": {
+      "bf16_loss": 0.000244140625,
+      "fp64_reference_loss": 0.000244140625,
+      "bf16_grad": -0.5,
+      "fp64_reference_grad": -0.5,
+      "shared_weight_parameter_gradient_b1_b4": [
+        4.0,
+        4.0
+      ]
+    },
+    "routing": {
+      "packed_hidden_shape": [
+        1,
+        46,
+        64
+      ],
+      "cross_sample_visible_pairs": 0,
+      "visibility_oracle_disagreements": 0,
+      "nested_extra_visible_pairs": 0,
+      "legacy_hidden_sha256": "c1abe0e97c0df310131949db3ae541e893f1a856bf05974686cdb47747ed3b6e",
+      "old_checkpoint_hidden_max_abs": 0.0,
+      "isolated_vs_packed_prefix_max_abs": 0.0,
+      "first_block_q_grad_norm": {
+        "u": 10.187692642211914,
+        "g": 0.11957677453756332
+      },
+      "sdpa_q_oracle_max_abs": 2.518698432041333e-07,
+      "cfg_steps": 4,
+      "cfg_scale": 2.5,
+      "cfg_backbone_calls": 8,
+      "cfg_output_shape": [
+        6,
+        48
+      ],
+      "cfg_output_all_finite": true
+    },
+    "forward_tokens_per_second": {
+      "windows": 10,
+      "median": 95215.43163808403,
+      "min": 88384.22478583122,
+      "max": 100017.71146973943,
+      "median_abs_deviation": 2510.9582566038443
+    },
+    "cfg_milliseconds_per_image": {
+      "windows": 10,
+      "median": 6.850118,
+      "min": 6.543875,
+      "max": 7.223041666666667,
+      "median_abs_deviation": 0.29897899999999966
+    }
+  }
+}

@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>重构评测 · PixelUMM Mini</title><link rel="stylesheet" href="../assets/lab.css"><style>
+main{max-width:1000px;margin:0 auto;padding:42px 5% 24px}main h1{font-size:clamp(30px,5vw,50px);line-height:1.2;letter-spacing:-.04em;margin:0 0 20px}main h2{font-size:clamp(24px,3vw,32px);margin:42px 0 13px}main p{margin:13px 0}main img{width:100%;height:auto}.tablescroll{overflow:auto}table{border-collapse:collapse;font-size:15px;background:white;min-width:610px}th,td{padding:8px 11px;border:1px solid var(--line)}main a{color:var(--blue)}main :not(pre)>code{overflow-wrap:anywhere}
+</style></head><body><header class="nav"><a class="brand" href="../index.html"><i aria-hidden="true"></i>PixelUMM <em>Mini</em></a><nav><a href="../index.html#lab">实验台</a><a href="refactor-1126-report.md">Markdown 原文</a></nav></header><main><h1>PixelUMM Mini 重构评测</h1>
+<p>给构序器一行 patch，却声明一个 2 × 3 网格，基线会把这一行广播到六个位置。一个可以用 BF16 表示的预测误差，在反向传播时给出了零梯度。两项问题都能通过正常的模型入口触发。本次用合成输入固定了这些边界，也用同一份脚本复测了原有能力。</p>
+<h2>跑的是哪一版</h2>
+<p>基线是 <code>backup1126</code> 的提交 <code>596ace1ee9a339fb2d11f2c1232c8a9d62dbdb78</code>。重构端取自 <code>refactor/1126</code>。两个进程只导入临时目录中的十个模型模块。独立公开仓通过逆向补丁还原这十个基线文件，每一个文件都须与记录的 SHA-256 相符。完整旧 checkpoint 回放使用运行时随机生成的微型参数。测量结束后，临时目录随进程退出清理。<a href="artifacts/source_manifest.json">源文件指纹与脚本摘要</a> · <a href="artifacts/compare.py">配对执行脚本</a></p>
+<p>测量使用 Apple M1 Max CPU、macOS 15.3.1、Python 3.13.12、PyTorch 2.11.0。PyTorch 算子与算子间并行度均为 1，使用确定性算子，种子固定为 1126。性能测试使用随机权重、两层 MoT、隐藏宽度 64、四个查询头、两个 KV 头，主体精度为 FP32。BF16 舍入实验单独构造。<a href="artifacts/probe.py">探针代码</a> · <a href="artifacts/baseline.json">基线原始记录</a> · <a href="artifacts/refactor.json">重构原始记录</a></p>
+<h2>模型做对了什么</h2>
+<div class="tablescroll" tabindex="0" role="region" aria-label="实测比较数据"><table>
+<thead>
+<tr>
+<th>探针</th>
+<th style="text-align:right">基线</th>
+<th style="text-align:right">重构</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RoPE 输出最大绝对误差</td>
+<td style="text-align:right">3.006006</td>
+<td style="text-align:right">1.54 × 10⁻⁷</td>
+<td>三个子空间分别按 FP64 复数乘法旋转</td>
+</tr>
+<tr>
+<td>RoPE 输入梯度最大绝对误差</td>
+<td style="text-align:right">2.078288</td>
+<td style="text-align:right">1.19 × 10⁻⁷</td>
+<td>对相同线性读出取向量–雅可比积</td>
+</tr>
+<tr>
+<td>RoPE 单个向量范数最大偏差</td>
+<td style="text-align:right">0.373036</td>
+<td style="text-align:right">2.38 × 10⁻⁷</td>
+<td>旋转前后沿头维度计算 L2 范数</td>
+</tr>
+<tr>
+<td>实际进入 SDPA 的第一层 Q 最大绝对误差</td>
+<td style="text-align:right">4.481025</td>
+<td style="text-align:right">2.52 × 10⁻⁷</td>
+<td>独立计算混合专家投影，再施加复数参考旋转</td>
+</tr>
+<tr>
+<td>BF16 微残差损失</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.000244140625</td>
+<td>FP64 参考值为 0.000244140625</td>
+</tr>
+<tr>
+<td>BF16 预测梯度</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−0.5</td>
+<td>FP64 参考值为 −0.5</td>
+</tr>
+<tr>
+<td>两层 pack 新增的跨样本可见位置对</td>
+<td style="text-align:right">556</td>
+<td style="text-align:right">0</td>
+<td>将两层 pack 的布尔矩阵与直接 pack 对齐</td>
+</tr>
+<tr>
+<td>仅给 1 行 patch，却声明 2 × 3 网格</td>
+<td style="text-align:right">接受</td>
+<td style="text-align:right">抛出 ValueError</td>
+<td>六个位置分别需要各自的一行像素</td>
+</tr>
+<tr>
+<td>四步 CFG 的骨干前向次数</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">8</td>
+<td>在真实采样入口给骨干挂前向钩子</td>
+</tr>
+<tr>
+<td>加载真实基线进程生成的旧式 state_dict</td>
+<td style="text-align:right">最大偏差 0</td>
+<td style="text-align:right">最大偏差 0</td>
+<td>默认模型严格加载后，重放同输入，比对整个 hidden</td>
+</tr>
+</tbody>
+</table></div>
+<p>几何探针包含只推进时间、只改变行、只改变列以及多轴共同改变的位置。基线的正余弦表本身可生成正确形状，随后的半头对调却把一个轴的分量送进了另一个轴。重构后的轴内配对同时通过独立函数和实际注意力入口的检查。旧的完整未标版本 state_dict 自动选择旧布局；新模型的布局随 state_dict 持久化。本次回放两端输出的字节摘要一致。<a href="artifacts/comparison.json">逐项比较</a></p>
+<p>BF16 实验将预测设为 0、干净像素设为 1/1024、带噪输入设为 1、时间设为 1/16。分别计算两个近似速度再相减，会在 BF16 舍入时丢失差异。先把输出和目标转换到 FP32，再直接对干净像素残差除以时间，可得到损失和梯度的解析值。复制 batch 后共享参数的梯度仍为 4，备份原有的权重归一化修复在两端均通过。<a href="artifacts/refactor.json">损失与梯度记录</a></p>
+<p>正常路径也单独复测。非连续的矩形图像形状为 <code>(2,3,16,24)</code>，按边长 4 切成 <code>(2,24,48)</code>，直接重组的最大绝对误差在两端均为 0。常规图文混装的 hidden 形状为 <code>(1,46,64)</code>，其可见性矩阵与双重循环参考完全一致，单独与装包运行得到的首个样本 hidden 在这个输入上相同。理解与生成专家的第一层 Q 权重在联合损失下均收到了有限、非零梯度。测量前用固定种子将像素输出头设为非零，避免默认的零初始化遮住后方梯度。<a href="artifacts/comparison.json">形状与路由记录</a></p>
+<h2>一次前向与一次采样的开销</h2>
+<p><img src="cpu-windows.png" alt="两版在 M1 Max 上十个计时窗的主干吞吐和四步采样时延散点图" /></p>
+<div class="tablescroll" tabindex="0" role="region" aria-label="实测比较数据"><table>
+<thead>
+<tr>
+<th>单线程 CPU 指标</th>
+<th style="text-align:right">基线中位数</th>
+<th style="text-align:right">重构中位数</th>
+<th style="text-align:right">基线最小～最大</th>
+<th style="text-align:right">重构最小～最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>混合主干前向，token/秒</td>
+<td style="text-align:right">95,884</td>
+<td style="text-align:right">95,215</td>
+<td style="text-align:right">93,238～100,986</td>
+<td style="text-align:right">88,384～100,018</td>
+</tr>
+<tr>
+<td>四步 CFG 采样，毫秒/张</td>
+<td style="text-align:right">10.090</td>
+<td style="text-align:right">6.850</td>
+<td style="text-align:right">9.472～10.336</td>
+<td style="text-align:right">6.544～7.223</td>
+</tr>
+</tbody>
+</table></div>
+<p>进程按基线、重构、重构、基线交错。每个进程测五个窗口，每版得到十个观测值。主干前向固定为一条 96-token 序列，后 48 个 token 交给生成专家。先预热 5 次，每窗计时 25 次。采样固定为 2 × 3 patch、CFG 系数 2.5、4 步，先预热 2 张，每窗计时 3 张，包含构序、条件及空条件前向、Euler 更新。计时从模型构造完成后开始。<a href="artifacts/baseline.json">基线窗口原始秒数</a> · <a href="artifacts/refactor.json">重构窗口原始秒数</a> · <a href="artifacts/comparison.json">中位绝对偏差</a> · <a href="artifacts/plot.py">作图程序</a></p>
+<p>微型主干的两组分布重叠。完整采样在这台机器上耗时更低，同时每步省下了一次重复的空条件前向。结果覆盖这条 CPU 路径，随机参数和合成数据无法回答图像质量、问答准确率、CUDA 吞吐或预训练规模的问题。</p>
+<h2>如何复测</h2>
+<p>在克隆的仓库根目录、已安装 PyTorch 的 Python 环境中运行。两条命令各自将新结果写入临时目录。公开仓只需第一条；第二条适用于保留原始分支的工作区。</p>
+<pre><code class="language-bash">python docs/evals/artifacts/compare.py --out /tmp/pixelumm-paired
+python docs/evals/artifacts/compare.py --baseline-ref backup1126 --out /tmp/pixelumm-from-git
+</code></pre>
+<p>重构全部测试可用 <code>python -m pytest -q tests</code> 离线运行。为了区分实现兼容性和套件覆盖范围，这里额外将备份的原始测试一字不改地在两版运行。结果为基线原套件 12/12、重构运行原套件 12/12、重构当前套件 33/33。原套件依赖 Qwen tokenizer，本次先在临时目录放入固定版本的三个公开 tokenizer／配置文件，再关闭网络访问运行测试。<a href="artifacts/baseline-tests.log">基线套件输出</a> · <a href="artifacts/refactor-historical-tests.log">重构运行历史套件输出</a> · <a href="artifacts/refactor-tests.log">重构当前套件输出</a></p>
+<p>如需在有备份分支的仓库复测历史套件，安装 <code>pytest==9.2.0</code> 和 <code>transformers==5.12.1</code>，在同一终端执行以下命令。文件校验值、完整测试源文件指纹和环境开关均随报告保存。<a href="artifacts/run_suites.py">历史套件运行器</a> · <a href="artifacts/test-environment.json">测试环境</a></p>
+<pre><code class="language-bash">tokenizer_dir=&quot;$(mktemp -d)&quot;
+revision=c1899de289a04d12100db370d81485cdf75e47ca
+for f in config.json tokenizer.json tokenizer_config.json; do
+  curl -q -fLsS &quot;https://huggingface.co/Qwen/Qwen3-0.6B/resolve/$revision/$f&quot; -o &quot;$tokenizer_dir/$f&quot; || exit 1
+done
+python docs/evals/artifacts/run_suites.py --tokenizer-dir &quot;$tokenizer_dir&quot; --out /tmp/pixelumm-suites
+</code></pre>
+<h2>面试时如何讲</h2>
+<p><strong>产品经理</strong>　用“输入六格图却只传了一格”开场。旧路径会继续执行，用户看到一次正常结束的调用；形状校验让开发者在构序时就获得实际张量和所需形状。对于已有用户，面试时可以现场拿合成旧权重回放，再展示重构仍能解释旧模型的输出。若被问到效果提升，说明下一步应如何在固定数据、模型和预算下做盲测。</p>
+<p><strong>AI Agent 开发</strong>　把一次真实采样交给前向钩子计数，再让 agent 解释条件与空条件各被调用几次。处理多样本上下文时，将两次装包和一次直接装包的查询–键矩阵放在一起，逐位置检查边界。候选人可以直接用新构造的样本证伪实现，无需相信终端中一行成功状态。</p>
+<p><strong>后训练与评测</strong>　从 <code>(B,heads,S,D)</code> 的轴内旋转推导到 FP64 独立参考，再追到真正送入 SDPA 的 Q。沿 loss 写出手算梯度，解释为什么恰好能用 BF16 表示的目标仍可能丢失训练信号。最后将微型前向吞吐与完整 CFG 采样时延分别报告，指出共同的硬件、窗口设置以及适用规模。</p>
+</main></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101329">
+  <meta name="description" content="动手拆开一张 RGB 图，检查统一像素模型的注意力边界与三轴旋转，再用同一份 PyTorch 脚本重放评测。">
+  <title>PixelUMM Mini · 像素研究室</title>
+  <link rel="stylesheet" href="assets/lab.css"><script src="assets/lab.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#lab">跳到实验台</a>
+<header class="nav"><a class="brand" href="#top"><i aria-hidden="true"></i> PixelUMM <em>Mini</em></a><nav aria-label="主导航"><a href="#lab">路由实验台</a><a href="#evidence">实测</a><a href="#replay">复现</a></nav></header>
+<main id="top">
+<section class="hero">
+ <div class="heroin"><div class="pitch">
+  <p class="kicker">PIXELUMM MINI <span>/</span> 多模态研究复现</p>
+  <h1>一张图，<br>两种任务。</h1>
+  <p class="lead">把 RGB 图像切成像素块。一套 Transformer 读取干净的块来回答问题，也能从含噪的块预测图像。</p>
+  <a class="primary" href="#lab">打开路由实验台</a><a class="quiet" href="#film">观看短片</a>
+ </div>
+ <figure class="target"><div class="stage"><div id="patches" class="patches" role="img" aria-label="有行星环的合成 RGB 图，按行优先顺序拆为八乘八网格"></div></div>
+ <figcaption><label for="spacing">拆开像素块</label><input type="range" id="spacing" min="0" max="100" value="40"><span>8 × 8</span></figcaption></figure>
+ </div>
+ <div class="herobase"><span>图像子集 · PyTorch</span><span>程序绘制的输入示意图</span></div>
+</section>
+<section class="section" id="lab">
+ <p class="eyebrow">ATTENTION LAB</p><h2>这个位置能看见谁？</h2>
+ <p class="intro">真实序列里会有完整的问题和许多像素块。这里把每个位置缩成一个字，保留代码里的块顺序、样本边界和专家分配规则。</p>
+ <div class="console"><div class="controls">
+  <label for="mode">序列布局</label><select id="mode"><option value="i2t">看图回答 · I2T</option><option value="t2i">文字生图 · T2I</option><option value="pack" selected>两个样本打包</option></select>
+  <label for="query">查询位置</label><select id="query"></select>
+  <p id="explain" aria-live="polite"></p>
+  <div class="legend"><span><i class="seen"></i>可见</span><span><i></i>遮蔽</span><span><i class="active"></i>当前查询</span></div>
+ </div><div class="matrix-zone"><div id="matrix"></div><small>纵轴为查询，横轴为键。点击行标签可切换查询。</small></div></div>
+ <div class="arch"><article><span>输入投影</span><h3>像素就是输入</h3><p>每个 RGB 块展平后做线性投影。干净块与含噪块各用一套投影，文本走词嵌入。</p></article><article><span>骨干</span><h3>两套参数，一次注意力</h3><p>文本与干净块选择理解专家，待生成的块选择生成专家。Q、K 带上时序、行、列坐标后进入共享注意力。</p></article><article><span>训练目标</span><h3>一句话或一组像素</h3><p>文本头预测下一个回答词元。图像头估计干净像素，训练时按带时间尺度的速度误差计分。</p></article></div>
+</section>
+<section class="section evidence" id="evidence">
+ <p class="eyebrow">REPLAY / EVIDENCE</p><h2>形状相同，旋转也正确吗？</h2>
+ <p class="intro">三轴 RoPE 需要让同一轴上的两个通道成对旋转。只检查余弦表的尺寸，会漏掉实际前向把两个轴配成一对的错误。</p>
+ <div class="proof"><h3>旋转校验</h3><p>固定输入下，送进注意力的 Q 与独立 FP64 参考之间的最大绝对误差为 <strong>4.481 → 2.52 × 10⁻⁷</strong>。单层打包始终隔离。将复合样本再次打包时，比直接打包多出的可见位置对从 556 降到 0。</p></div>
+ <div class="proof"><h3>同一张玩具图，四步 CFG 采样</h3><div class="pair "><span>备份</span><span class="bar"><i style="width:100%"></i></span><b>10.09 ms</b></div><div class="pair after"><span>重构</span><span class="bar"><i style="width:67.89%"></i></span><b>6.85 ms</b></div><p>Apple M1 Max，CPU 单线程，每版十个计时窗的中位数。模型前向次数由 12 次减为 8 次。单独测主干的吞吐为 95,884 与 95,215 token/s，两端区间重叠。</p><details><summary>展开每个计时窗</summary><img src="evals/cpu-windows.png" width="1840" height="624" style="display:block;width:100%;height:auto" alt="双端主干吞吐的十个点有重叠，四步 CFG 采样的重构计时点整体低于备份"></details></div>
+ <div class="links"><a href="evals/index.html">阅读完整报告</a><a href="evals/artifacts/comparison.json">查看比较数据 JSON</a></div>
+</section>
+<section class="section watch" id="film"><div><p class="eyebrow">SCREENING ROOM</p><h2>像素模型<br>在做什么？</h2><p>中文旁白带你从像素网格走进双专家骨干，再回到可重放的实验。</p></div>
+ <video controls playsinline preload="metadata" aria-label="PixelUMM Mini 中文技术短片" poster="media/poster.jpg" src="media/promo.mp4"><track kind="captions" srclang="zh-CN" label="简体中文" src="media/promo.zh-CN.vtt"></video>
+</section>
+<section class="section" id="replay"><p class="eyebrow">RUN LOCALLY</p><h2>在自己的机器上重放。</h2><p class="intro">在本地仓库根目录执行。安装依赖后，玩具模型使用随机初始化和合成输入。完整环境、测试和两端对照命令见评测报告。</p>
+ <pre><code id="quick">python -m pip install -r requirements.txt
+PYTHONPATH=. python scripts/toy_demo.py --device cpu
+python -m pytest -q</code></pre><button class="copy" id="copy" type="button">复制命令</button><span id="copy-result" role="status"></span>
+</section>
+</main><footer><span>PixelUMM Mini · RayMorTwinkle</span><a href="https://arxiv.org/abs/2609.38597">PixelUMM 原论文</a></footer>
+</body></html>

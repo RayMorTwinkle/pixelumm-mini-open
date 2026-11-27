@@ -1,0 +1,219 @@
+{
+  "label": "baseline",
+  "probe_runs": [
+    {
+      "environment": {
+        "python": "3.13.12",
+        "torch": "2.11.0",
+        "device": "cpu",
+        "cpu": "Apple M1 Max",
+        "os": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+        "threads": 1,
+        "interop_threads": 1,
+        "dtype": "float32 (bf16 only in cancellation probe)",
+        "seed": 1126
+      },
+      "geometry": {
+        "image_shape": [
+          2,
+          3,
+          16,
+          24
+        ],
+        "patch_shape": [
+          2,
+          24,
+          48
+        ],
+        "patch_roundtrip_max_abs": 0.0,
+        "normalized_roundtrip_max_abs": 1.4901161193847656e-08,
+        "one_patch_claims_2x3": "accepted",
+        "rope_output_max_abs": 3.0060061086931236,
+        "rope_gradient_max_abs": 2.0782880783081055,
+        "rope_norm_max_abs": 0.37303614616394043
+      },
+      "flow": {
+        "bf16_loss": 0.0,
+        "fp64_reference_loss": 0.000244140625,
+        "bf16_grad": -0.0,
+        "fp64_reference_grad": -0.5,
+        "shared_weight_parameter_gradient_b1_b4": [
+          4.0,
+          4.0
+        ]
+      },
+      "routing": {
+        "packed_hidden_shape": [
+          1,
+          46,
+          64
+        ],
+        "cross_sample_visible_pairs": 0,
+        "visibility_oracle_disagreements": 0,
+        "nested_extra_visible_pairs": 556,
+        "legacy_hidden_sha256": "c1abe0e97c0df310131949db3ae541e893f1a856bf05974686cdb47747ed3b6e",
+        "old_checkpoint_hidden_max_abs": 0.0,
+        "isolated_vs_packed_prefix_max_abs": 0.0,
+        "first_block_q_grad_norm": {
+          "u": 10.248108863830566,
+          "g": 0.13287383317947388
+        },
+        "sdpa_q_oracle_max_abs": 4.481025005502529,
+        "cfg_steps": 4,
+        "cfg_scale": 2.5,
+        "cfg_backbone_calls": 12,
+        "cfg_output_shape": [
+          6,
+          48
+        ],
+        "cfg_output_all_finite": true
+      },
+      "throughput": {
+        "batch": 1,
+        "tokens": 96,
+        "generation_tokens": 48,
+        "warmups": 5,
+        "forwards_per_window": 25,
+        "window_seconds": [
+          0.024360083,
+          0.024109083,
+          0.024554458,
+          0.024831166,
+          0.023765667
+        ],
+        "tokens_per_second": [
+          98521.83180164041,
+          99547.54396921692,
+          97741.92531555776,
+          96652.73068530089,
+          100986.01482550438
+        ]
+      },
+      "guided_sampling": {
+        "warmups": 2,
+        "images_per_window": 3,
+        "window_seconds": [
+          0.028414791,
+          0.030394917,
+          0.029929333,
+          0.030460125,
+          0.029026208
+        ],
+        "milliseconds_per_image": [
+          9.471597,
+          10.131639,
+          9.976444333333333,
+          10.153375,
+          9.675402666666667
+        ]
+      }
+    },
+    {
+      "environment": {
+        "python": "3.13.12",
+        "torch": "2.11.0",
+        "device": "cpu",
+        "cpu": "Apple M1 Max",
+        "os": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+        "threads": 1,
+        "interop_threads": 1,
+        "dtype": "float32 (bf16 only in cancellation probe)",
+        "seed": 1126
+      },
+      "geometry": {
+        "image_shape": [
+          2,
+          3,
+          16,
+          24
+        ],
+        "patch_shape": [
+          2,
+          24,
+          48
+        ],
+        "patch_roundtrip_max_abs": 0.0,
+        "normalized_roundtrip_max_abs": 1.4901161193847656e-08,
+        "one_patch_claims_2x3": "accepted",
+        "rope_output_max_abs": 3.0060061086931236,
+        "rope_gradient_max_abs": 2.0782880783081055,
+        "rope_norm_max_abs": 0.37303614616394043
+      },
+      "flow": {
+        "bf16_loss": 0.0,
+        "fp64_reference_loss": 0.000244140625,
+        "bf16_grad": -0.0,
+        "fp64_reference_grad": -0.5,
+        "shared_weight_parameter_gradient_b1_b4": [
+          4.0,
+          4.0
+        ]
+      },
+      "routing": {
+        "packed_hidden_shape": [
+          1,
+          46,
+          64
+        ],
+        "cross_sample_visible_pairs": 0,
+        "visibility_oracle_disagreements": 0,
+        "nested_extra_visible_pairs": 556,
+        "legacy_hidden_sha256": "c1abe0e97c0df310131949db3ae541e893f1a856bf05974686cdb47747ed3b6e",
+        "old_checkpoint_hidden_max_abs": 0.0,
+        "isolated_vs_packed_prefix_max_abs": 0.0,
+        "first_block_q_grad_norm": {
+          "u": 10.248108863830566,
+          "g": 0.13287383317947388
+        },
+        "sdpa_q_oracle_max_abs": 4.481025005502529,
+        "cfg_steps": 4,
+        "cfg_scale": 2.5,
+        "cfg_backbone_calls": 12,
+        "cfg_output_shape": [
+          6,
+          48
+        ],
+        "cfg_output_all_finite": true
+      },
+      "throughput": {
+        "batch": 1,
+        "tokens": 96,
+        "generation_tokens": 48,
+        "warmups": 5,
+        "forwards_per_window": 25,
+        "window_seconds": [
+          0.02547225,
+          0.025408584,
+          0.025232417,
+          0.025740708,
+          0.025484458
+        ],
+        "tokens_per_second": [
+          94220.18078497189,
+          94456.2672205582,
+          95115.73940776264,
+          93237.52866471272,
+          94175.04582596969
+        ]
+      },
+      "guided_sampling": {
+        "warmups": 2,
+        "images_per_window": 3,
+        "window_seconds": [
+          0.031006583,
+          0.030941,
+          0.030610542,
+          0.02935525,
+          0.030146
+        ],
+        "milliseconds_per_image": [
+          10.335527666666666,
+          10.313666666666666,
+          10.203514,
+          9.785083333333333,
+          10.048666666666668
+        ]
+      }
+    }
+  ]
+}
